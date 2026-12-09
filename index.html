@@ -11,7 +11,18 @@
             color: #2c241b;
             background-color: #e9d7ab;
             margin: 0;
-            padding: 0;
+            padding-top: 140px;
+        }
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+        .site-header.hidden {
+            transform: translateY(-100%);
         }
         header {
             background-color: #6f4e37;
@@ -28,10 +39,6 @@
             background-color: #5c4938;
             padding: 0.75rem;
             text-align: center;
-            position: fixed;
-            top: 0;
-			width: 100%;
-			z-index: 0;
         }
         nav a {
             color: #f4efe6;
@@ -81,16 +88,18 @@
 </head>
 <body>
 
-    <header>
-        <h1>His-Tory of World History</h1>
-        <p>Lets explore some of the unforgettable history that occurs a years ago</p>
-    </header>
-
+    <div class="site-header" id="headerWrapper">
     <nav>
         <a href="#events">Historical Events</a>
         <a href="#timeline">Historical Timeline</a>
         <a href="#figures">Historical Figures</a>
     </nav>
+
+    <header>
+        <h1>His-Tory of World History</h1>
+        <p>Lets explore some of the unforgettable history that occurs a years ago</p>
+    </header>
+    </div>
 
     <main>
         <section id="events">
@@ -123,13 +132,14 @@
             <span class="year">283 BC:</span> The Library of Alexandria served Ptolemaic political goals because it projected Greek cultural dominance, legitimized the dynasty’s rule, and helped them compete for prestige in the Hellenistic world. The Ptolemies built the Library to strengthen their power. As foreign rulers in Egypt, they used the library to legitimize their dynasty, promote Greek culture, and signal that Alexandria—not Athens—was the new intellectual center. Scholars depended on royal patronage, tying knowledge production directly to the king’s authority. The library also helped the Ptolemies compete with rival kingdoms like Pergamum for cultural prestige.    
 	    </div>
             <div class="timeline-item">
-                <span class="year">2560 BC:</span> The Great Pyramid of Giza, built around 2560 BCE, served as the monumental tomb of Pharaoh Khufu, reflecting his power and the engineering mastery of Egypt’s Old Kingdom. The Great Pyramid is the largest of the three pyramids at Giza and the only surviving structure of the Seven Wonders of the Ancient World. It originally stood at about 146.6 meters tall and remains one of the most precisely engineered ancient monuments known. Its construction used millions of limestone blocks, some weighing several tons, arranged with remarkable accuracy.
+                <span class="year"> 2560 BC:</span> The Great Pyramid of Giza, built around 2560 BCE, served as the monumental tomb of Pharaoh Khufu, reflecting his power and the engineering mastery of Egypt’s Old Kingdom. The Great Pyramid is the largest of the three pyramids at Giza and the only surviving structure of the Seven Wonders of the Ancient World. It originally stood at about 146.6 meters tall and remains one of the most precisely engineered ancient monuments known. Its construction used millions of limestone blocks, some weighing several tons, arranged with remarkable accuracy.
             </div>
             <div class="timeline-item">
                 <span class="year"> 399 BC:</span> Athens executed Socrates because his questioning of authority, religion, and politics made him seem dangerous in a fragile post‑war society, so “corrupting the youth” became a convenient legal excuse.
             </div>
             <div class="timeline-item">
-                <span class="year">44 BC:</span> Julius Caesar died from multiple fatal stab wounds, not from any Senate procedure — though the political crisis surrounding his murder shaped why the conspirators struck and what followed.            </div>
+                <span class="year">44 BC:</span> Julius Caesar died from multiple fatal stab wounds, not from any Senate procedure — though the political crisis surrounding his murder shaped why the conspirators struck and what followed.            
+            </div>
         </section>
 
         <section id="figures">
@@ -150,6 +160,21 @@ She remains remembered as a highly educated, multilingual, and politically astut
     <footer>
         <p>&copy; 2026 His-Tory of World History | Built with HTML & CSS</p>
     </footer>
+
+<script>
+let lastScrollY = window.scrollY;
+const headerWrapper = document.getElementById('headerWrapper');
+
+window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+    if (currentScrollY > lastScrollY && currentScrollY > 80) {
+        headerWrapper.classList.add('hidden');
+    } else {
+        headerWrapper.classList.remove('hidden');
+    }
+    lastScrollY = currentScrollY;
+});
+</script>
 
 </body>
 </html>
